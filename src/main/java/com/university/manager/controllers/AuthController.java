@@ -50,8 +50,8 @@ public class AuthController {
 
 	@Autowired
 	PersonneRepository personneRepository;
-//	CreatedAndDevelopedByWassimKhazri
-//	https://www.linkedin.com/in/wassim-khazri-ab923a14b/
+	// CreatedAndDevelopedByWassimKhazri
+	// https://www.linkedin.com/in/wassim-khazri-ab923a14b/
 	@Autowired
 	RoleRepository roleRepository;
 
@@ -76,8 +76,8 @@ public class AuthController {
 		UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
 		List<String> roles = userDetails.getAuthorities().stream().map(item -> item.getAuthority())
 				.collect(Collectors.toList());
-//		CreatedAndDevelopedByWassimKhazri
-//		https://www.linkedin.com/in/wassim-khazri-ab923a14b/
+		// CreatedAndDevelopedByWassimKhazri
+		// https://www.linkedin.com/in/wassim-khazri-ab923a14b/
 		return ResponseEntity.ok(new JwtResponse(jwt, userDetails.getId(), userDetails.getUsername(),
 				userDetails.getEmail(), null, roles));
 	}
@@ -94,6 +94,15 @@ public class AuthController {
 		Personne user;
 		Set<String> strRoles = signUpRequest.getRole();
 		Set<Role> roles = new HashSet<>();
+		Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+		boolean estAdmin = auth != null && auth.getAuthorities().stream()
+				.anyMatch(a -> a.getAuthority().equals("ROLE_ADMIN"));
+
+		if (strRoles != null && !estAdmin
+				&& (strRoles.contains("admin") || strRoles.contains("prof"))) {
+			return ResponseEntity.status(403)
+					.body(new MessageResponse("Seul un admin peut créer ce rôle."));
+		}
 
 		if (strRoles == null) {
 			// Par défaut, STUDENT
@@ -105,17 +114,17 @@ public class AuthController {
 			// Vérifie le premier rôle (simplifié)
 			String primaryRole = strRoles.iterator().next();
 			switch (primaryRole) {
-			case "admin":
-				user = new Admin();
-				roles.add(roleRepository.findByName(ERole.ROLE_ADMIN).orElseThrow());
-				break;
-			case "prof":
-				user = new Professeur();
-				roles.add(roleRepository.findByName(ERole.ROLE_PROF).orElseThrow());
-				break;
-			default:
-				user = new Etudiant();
-				roles.add(roleRepository.findByName(ERole.ROLE_STUDENT).orElseThrow());
+				case "admin":
+					user = new Admin();
+					roles.add(roleRepository.findByName(ERole.ROLE_ADMIN).orElseThrow());
+					break;
+				case "prof":
+					user = new Professeur();
+					roles.add(roleRepository.findByName(ERole.ROLE_PROF).orElseThrow());
+					break;
+				default:
+					user = new Etudiant();
+					roles.add(roleRepository.findByName(ERole.ROLE_STUDENT).orElseThrow());
 			}
 		}
 
