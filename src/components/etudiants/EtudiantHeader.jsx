@@ -51,16 +51,7 @@ const EtudiantHeader = () => {
                             Annonces
                           </a>
                         </li>
-                        <li>
-                          <a href="/iset/mesnotes" className="dropdown-item">
-                            Notes
-                          </a>
-                        </li>
-                        <li>
-                          <a href="/iset/mesabsences" className="dropdown-item">
-                            Absences
-                          </a>
-                        </li>
+
                         <li>
                           <a href="#" className="dropdown-item">
                             Stages &amp; PFE

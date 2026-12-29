@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import EtudiantHeader from "../etudiants/EtudiantHeader";
 import EnseignantHeader from "../enseignants/EnseignantHeader";
 import logo1 from "../../images/ISET/sigles/logo1.png";
@@ -175,64 +175,64 @@ function Header() {
                     <div className="row">
                       <div className="col-md-2">
                         <h6 className="dropdown-header">Génie Electrique</h6>
-                        <a href="/presentationelec" className="dropdown-item">
+                        <Link to="/presentationelec" className="dropdown-item">
                           Présentation
-                        </a>
-                        <a
-                          href="/elec/listenseignants"
+                        </Link>
+                        <Link
+                          to="/elec/listenseignants"
                           className="dropdown-item"
                         >
                           Liste d'Enseignants
-                        </a>
-                        <a href="/elec/news" className="dropdown-item">
+                        </Link>
+                        <Link to="/elec/news" className="dropdown-item">
                           Nouveautés
-                        </a>
+                        </Link>
                       </div>
                       <div className="col-md-3">
                         <h6 className="dropdown-header">Génie Mécanique</h6>
-                        <a href="/presentationmec" className="dropdown-item">
+                        <Link to="/presentationmec" className="dropdown-item">
                           Présentation
-                        </a>
-                        <a
-                          href="/mec/listenseignants"
+                        </Link>
+                        <Link
+                          to="/mec/listenseignants"
                           className="dropdown-item"
                         >
                           Liste d'Enseignants
-                        </a>
-                        <a href="/mec/news" className="dropdown-item">
+                        </Link>
+                        <Link to="/mec/news" className="dropdown-item">
                           Nouveautés
-                        </a>
+                        </Link>
                       </div>
                       <div className="col-md-3">
                         <h6 className="dropdown-header">
                           Sciences Économiques
                         </h6>
-                        <a href="/presentationeco" className="dropdown-item">
+                        <Link to="/presentationeco" className="dropdown-item">
                           Présentation
-                        </a>
-                        <a
-                          href="/eco/listenseignants"
+                        </Link>
+                        <Link
+                          to="/eco/listenseignants"
                           className="dropdown-item"
                         >
                           Liste d'Enseignants
-                        </a>
-                        <a href="/eco/news" className="dropdown-item">
+                        </Link>
+                        <Link to="/eco/news" className="dropdown-item">
                           Nouveautés
-                        </a>
+                        </Link>
                       </div>
                       <div className="col-md-3">
                         <h6 className="dropdown-header">
                           Technologies Informatique
                         </h6>
-                        <a href="/presentationinfo" className="dropdown-item">
+                        <Link to="/presentationinfo" className="dropdown-item">
                           Présentation
-                        </a>
-                        <a
-                          href="/info/listenseignants"
+                        </Link>
+                        <Link
+                          to="/info/listenseignants"
                           className="dropdown-item"
                         >
                           Liste d'Enseignants
-                        </a>
+                        </Link>
                         <a href="/info/news" className="dropdown-item">
                           Nouveautés
                         </a>
@@ -258,29 +258,24 @@ function Header() {
                     aria-labelledby="institueDropdown"
                   >
                     <li>
-                      <a href="/iset/presentation" className="dropdown-item">
+                      <Link to="/iset/presentation" className="dropdown-item">
                         Présentation
-                      </a>
+                      </Link>
                     </li>
                     <li>
-                      <a href="/iset/infrastructure" className="dropdown-item">
+                      <Link to="/iset/infrastructure" className="dropdown-item">
                         Infrastructure
-                      </a>
+                      </Link>
                     </li>
                     <li>
-                      <a href="/iset/esp-4c" className="dropdown-item">
+                      <Link to="/iset/esp-4c" className="dropdown-item">
                         Espace 4C
-                      </a>
+                      </Link>
                     </li>
                     <li>
-                      <a href="/iset/organigramme" className="dropdown-item">
+                      <Link to="/iset/organigramme" className="dropdown-item">
                         Organigramme
-                      </a>
-                    </li>
-                    <li>
-                      <a href="/iset/documents" className="dropdown-item">
-                        Documents Administratifs
-                      </a>
+                      </Link>
                     </li>
 
                     {token && (
@@ -294,36 +289,19 @@ function Header() {
                         )}
                         {(isAdmin || isProf) && (
                           <li>
-                            <a href="/list" className="dropdown-item">
+                            <Link to="/list" className="dropdown-item">
                               Listes des etudiants
-                            </a>
+                            </Link>
                           </li>
                         )}
                         {isAdmin && (
                           <li>
-                            <a
-                              href="/iset/entrepriselist"
+                            <Link
+                              to="/iset/entrepriselist"
                               className="dropdown-item"
                             >
                               List des entreprises
-                            </a>
-                          </li>
-                        )}
-                        {(isAdmin || isProf || isStudent) && (
-                          <li>
-                            <a href="/iset/offerlist" className="dropdown-item">
-                              List des offres
-                            </a>
-                          </li>
-                        )}
-                        {isAdmin && (
-                          <li>
-                            <a
-                              className="dropdown-item"
-                              onClick={handleOpenAddModal}
-                            >
-                              Ajouter Note
-                            </a>
+                            </Link>
                           </li>
                         )}
                       </>

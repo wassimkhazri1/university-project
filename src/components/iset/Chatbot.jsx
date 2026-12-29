@@ -24,6 +24,7 @@ function Chatbot() {
   }, []);
 
   const handleSend = async () => {
+    const user = JSON.parse(localStorage.getItem("user"));
     if (!input.trim()) return;
     setMessages((prev) => [...prev, { role: "user", text: input }]);
     setInput("");
@@ -32,9 +33,14 @@ function Chatbot() {
     try {
       const response = await fetch("http://localhost:8080/api/chatbot/ask", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${user?.token}`,
+        },
+        // headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: input }),
       });
+      if (!response.ok) throw new Error();
       const data = await response.text();
       setMessages((prev) => [...prev, { role: "bot", text: data }]);
     } catch {

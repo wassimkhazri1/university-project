@@ -19,6 +19,10 @@ import AjoutEvent from "../admins/AjoutEvent";
 import AdminDashboard from "../admins/AdminDashboard";
 import MesNotes from "../etudiants/MesNotes";
 import AddMatiereForm from "../admins/AddMatiereForm";
+import AjoutNote from "../admins/AjoutNote";
+import DocumentsAdministratifs from "./DocumentsAdministratifs1";
+import MesAbsences from "../etudiants/MesAbsences";
+import JobList from "../entreprises/JobList";
 
 const AdmDashboard = () => {
   const [activeView, setActiveView] = useState("home");
@@ -39,6 +43,10 @@ const AdmDashboard = () => {
   const [addModalOpen2, setAddModalOpen2] = useState(false);
   const handleOpenAddModal2 = () => {
     setAddModalOpen2(true);
+  };
+  const [addModalOpen3, setAddModalOpen3] = useState(false);
+  const handleOpenAddModal3 = () => {
+    setAddModalOpen3(true);
   };
   const renderContent = () => {
     switch (activeView) {
@@ -68,10 +76,23 @@ const AdmDashboard = () => {
             onClose={() => setAddModalOpen1(false)}
           />
         );
+      case "addnote":
+        return (
+          <AjoutNote
+            open={addModalOpen3}
+            onClose={() => setAddModalOpen3(false)}
+          />
+        );
       case "dashs":
         return <AdminDashboard />;
       case "notes":
         return <MesNotes />;
+      case "absences":
+        return <MesAbsences />;
+      case "documents":
+        return <DocumentsAdministratifs />;
+      case "offerlist":
+        return <JobList />;
       default:
         return <h2>Bienvenue</h2>;
     }
@@ -96,6 +117,16 @@ const AdmDashboard = () => {
         }}
       >
         Profil
+      </Button>
+
+      <Button
+        className={activeView === "documents" ? "btn1-active" : "btn1"}
+        onClick={() => {
+          setActiveView("documents");
+          setOpenDrawer(false);
+        }}
+      >
+        Documents Administratifs
       </Button>
       <Button
         className={activeView === "settings" ? "btn1-active" : "btn1"}
@@ -133,6 +164,18 @@ const AdmDashboard = () => {
       )}
       {isAdmin && (
         <Button
+          className={activeView === "addnote" ? "btn1-active" : "btn1"}
+          onClick={() => {
+            setActiveView("addnote");
+            setOpenDrawer(false);
+            handleOpenAddModal3();
+          }}
+        >
+          Ajouter Note
+        </Button>
+      )}
+      {isAdmin && (
+        <Button
           className={activeView === "dashs" ? "btn1-active" : "btn1"}
           onClick={() => {
             setActiveView("dashs");
@@ -151,6 +194,28 @@ const AdmDashboard = () => {
           }}
         >
           Mes Notes
+        </Button>
+      )}
+      {isStudent && (
+        <Button
+          className={activeView === "absences" ? "btn1-active" : "btn1"}
+          onClick={() => {
+            setActiveView("absences");
+            setOpenDrawer(false);
+          }}
+        >
+          Mes Absences
+        </Button>
+      )}
+      {(isAdmin || isProf || isStudent) && (
+        <Button
+          className={activeView === "offerlist" ? "btn1-active" : "btn1"}
+          onClick={() => {
+            setActiveView("offerlist");
+            setOpenDrawer(false);
+          }}
+        >
+          List des offres
         </Button>
       )}
     </Box>
